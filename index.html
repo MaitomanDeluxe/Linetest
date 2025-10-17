@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LINE風 UI (チャット機能なし) - 統合版</title>
+
+    <style>
+        /* リセットと基本的な設定 */
+        body {
+            margin: 0;
+            font-family: 'Helvetica Neue', Arial, sans-serif; /* LINEに寄せたフォント */
+            background-color: #f0f0f0; 
+            display: flex; /* UIを中央に寄せるため */
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .line-ui {
+            /* モバイル画面を想定した最大幅と高さ */
+            width: 100%;
+            max-width: 400px;
+            height: 100vh; /* 画面いっぱいの高さ */
+            max-height: 800px; /* PCでの見た目の制限 */
+            margin: 0 auto;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column; /* 要素を縦に並べる */
+            position: relative;
+        }
+
+        /* ヘッダー (上部ナビゲーション) */
+        .header {
+            background-color: #00c300; /* LINEグリーン */
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: sticky; 
+            top: 0;
+            z-index: 10;
+        }
+
+        .header h1 {
+            font-size: 1.2em;
+            margin: 0;
+        }
+
+        .header-icons span {
+            margin-left: 20px;
+            cursor: pointer;
+            font-size: 1.1em;
+        }
+
+        /* メインコンテンツ（トークリスト） */
+        .main-content {
+            flex-grow: 1; /* 残りの高さを全て使用 */
+            overflow-y: auto; /* コンテンツが溢れたらスクロール */
+            padding-top: 0px; /* ヘッダーの下から開始 */
+            -webkit-overflow-scrolling: touch; /* iOSでのスクロールをスムーズに */
+        }
+
+        .chat-list-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: background-color 0.1s;
+        }
+
+        .chat-list-item:hover {
+            background-color: #f5f5f5;
+        }
+
+        .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%; /* 丸いアバター */
+            margin-right: 15px;
+            object-fit: cover;
+            background-color: #ccc; 
+        }
+
+        .chat-info {
+            flex-grow: 1;
+            overflow: hidden;
+        }
+
+        .name-time {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            margin-bottom: 3px;
+            font-size: 1em;
+        }
+
+        .time {
+            font-size: 0.8em;
+            color: #999;
+            font-weight: normal;
+        }
+
+        .last-message {
+            margin: 0;
+            font-size: 0.9em;
+            color: #666;
+            white-space: nowrap; 
+            overflow: hidden;
+            text-overflow: ellipsis; 
+        }
+
+        .unread-count {
+            background-color: #ff5050; 
+            color: white;
+            font-size: 0.7em;
+            font-weight: bold;
+            padding: 3px 6px;
+            border-radius: 10px;
+            margin-left: 10px;
+            min-width: 15px; 
+            height: 15px;
+            line-height: 15px;
+            text-align: center;
+        }
+
+        /* フッター (下部ナビゲーション) */
+        .footer-nav {
+            display: flex;
+            justify-content: space-around;
+            border-top: 1px solid #ddd;
+            background-color: #f9f9f9;
+            padding: 5px 0 0;
+            z-index: 10;
+        }
+
+        .nav-item {
+            text-align: center;
+            color: #999;
+            cursor: pointer;
+            padding: 5px;
+            flex: 1; 
+            font-size: 0.8em;
+        }
+
+        .nav-item.active {
+            color: #00c300; 
+        }
+
+        .nav-item span {
+            font-size: 1.8em; /* アイコンのサイズ */
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .nav-item p {
+            margin: 0;
+            font-size: 0.65em;
+        }
+    </style>
+</head>
+<body>
+    <div class="line-ui">
+        <header class="header">
+            <h1>トーク</h1>
+            <div class="header-icons">
+                <span>&#x1F50D;</span> <span>&#x2795;</span> </div>
+        </header>
+
+        <main class="main-content">
+            
+            <div class="chat-list-item">
+                <img src="https://via.placeholder.com/50/4CAF50/FFFFFF?text=A" alt="アバターA" class="avatar">
+                <div class="chat-info">
+                    <div class="name-time">
+                        <span class="name">友だちA</span>
+                        <span class="time">10:30</span>
+                    </div>
+                    <p class="last-message">今日の予定はどう？</p>
+                </div>
+                <span class="unread-count">3</span> </div>
+            
+            <div class="chat-list-item">
+                <img src="https://via.placeholder.com/50/FF9800/FFFFFF?text=B" alt="アバターB" class="avatar">
+                <div class="chat-info">
+                    <div class="name-time">
+                        <span class="name">グループB</span>
+                        <span class="time">昨日</span>
+                    </div>
+                    <p class="last-message">また明日ね！</p>
+                </div>
+            </div>
+
+            <div class="chat-list-item">
+                <img src="https://via.placeholder.com/50/2196F3/FFFFFF?text=C" alt="アバターC" class="avatar">
+                <div class="chat-info">
+                    <div class="name-time">
+                        <span class="name">田中さん</span>
+                        <span class="time">10/1</span>
+                    </div>
+                    <p class="last-message">ありがとうございます、確認します。</p>
+                </div>
+            </div>
+
+            <div class="chat-list-item">
+                <img src="https://via.placeholder.com/50/F44336/FFFFFF?text=D" alt="アバターD" class="avatar">
+                <div class="chat-info">
+                    <div class="name-time">
+                        <span class="name">佐藤</span>
+                        <span class="time">9:00</span>
+                    </div>
+                    <p class="last-message">これは、とても長いメッセージのテストです。一行で収まらない場合、ちゃんと省略されるかを確認しましょう。</p>
+                </div>
+                <span class="unread-count">1</span>
+            </div>
+            
+            <div class="chat-list-item">
+                <img src="https://via.placeholder.com/50/607D8B/FFFFFF?text=E" alt="アバターE" class="avatar">
+                <div class="chat-info">
+                    <div class="name-time">
+                        <span class="name">公式アカウント</span>
+                        <span class="time">2日前</span>
+                    </div>
+                    <p class="last-message">[広告] 新しいスタンプが登場！</p>
+                </div>
+            </div>
+            
+            <div class="chat-list-item">
+                <img src="https://via.placeholder.com/50/8BC34A/FFFFFF?text=F" alt="アバターF" class="avatar">
+                <div class="chat-info">
+                    <div class="name-time">
+                        <span class="name">山田</span>
+                        <span class="time">火曜日</span>
+                    </div>
+                    <p class="last-message">OKです。</p>
+                </div>
+            </div>
+
+            <div class="chat-list-item">
+                <img src="https://via.placeholder.com/50/FFC107/FFFFFF?text=G" alt="アバターG" class="avatar">
+                <div class="chat-info">
+                    <div class="name-time">
+                        <span class="name">鈴木</span>
+                        <span class="time">月曜日</span>
+                    </div>
+                    <p class="last-message">また連絡します。</p>
+                </div>
+            </div>
+
+            <div class="chat-list-item">
+                <img src="https://via.placeholder.com/50/9C27B0/FFFFFF?text=H" alt="アバターH" class="avatar">
+                <div class="chat-info">
+                    <div class="name-time">
+                        <span class="name">林</span>
+                        <span class="time">9/20</span>
+                    </div>
+                    <p class="last-message">プロジェクト完了！</p>
+                </div>
+            </div>
+            
+        </main>
+
+        <footer class="footer-nav">
+            <div class="nav-item">
+                <span>&#x1F465;</span> <p>友達</p>
+            </div>
+            <div class="nav-item active">
+                <span>&#x1F4AC;</span> <p>トーク</p>
+            </div>
+            <div class="nav-item">
+                <span>&#x1F4D6;</span> <p>ニュース</p>
+            </div>
+            <div class="nav-item">
+                <span>&#x1F4E6;</span> <p>ウォレット</p>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
